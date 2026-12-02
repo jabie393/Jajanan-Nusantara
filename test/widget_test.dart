@@ -32,8 +32,8 @@ void main() {
 
       expect(find.text('Koleksi Jajanan'), findsOneWidget);
       expect(find.text('Klepon'), findsOneWidget);
-      expect(find.text('Onde-Onde'), findsOneWidget);
-      expect(find.text('Gethuk'), findsOneWidget);
+      expect(find.text('Apem Contong'), findsOneWidget);
+      expect(find.text('Wajik Kletik'), findsOneWidget);
 
       // Filter using the search input.
       await tester.enterText(find.byType(TextField), 'Klepon');
@@ -43,7 +43,7 @@ void main() {
         matching: find.text('Klepon'),
       );
       expect(kleponCard, findsOneWidget);
-      expect(find.text('Onde-Onde'), findsNothing);
+      expect(find.text('Apem Contong'), findsNothing);
 
       // Open Klepon detail screen (Screen 4 - Profil / Sejarah & Budaya).
       await tester.tap(kleponCard);

@@ -69,9 +69,11 @@ class WelcomeScreen extends StatelessWidget {
           ),
           SafeArea(
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
               child: Column(
                 children: <Widget>[
+                  const SizedBox(height: 18),
+                  const _PartnerLogosPill(),
                   const Spacer(flex: 2),
                   // Refined editorial eyebrow heading.
                   const Text(
@@ -211,7 +213,7 @@ class WelcomeScreen extends StatelessWidget {
                               maxHeight: 270,
                             ),
                             child: Image.asset(
-                              'assets/images/tampah_hero.png',
+                              'assets/images/illustrations/tampah_hero.png',
                               fit: BoxFit.contain,
                               cacheWidth: 680,
                               errorBuilder: (
@@ -278,6 +280,76 @@ class WelcomeScreen extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// White rounded capsule bar showcasing supporting institution logos in order:
+/// Kementerian Kebudayaan | Dana Indonesiaraya | LPDP.
+class _PartnerLogosPill extends StatelessWidget {
+  const _PartnerLogosPill();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFFDF9),
+        borderRadius: BorderRadius.circular(30),
+        border: Border.all(
+          color: const Color(0x80E5C158),
+          width: 1.1,
+        ),
+        boxShadow: const <BoxShadow>[
+          BoxShadow(
+            color: Color(0x2E032426),
+            blurRadius: 12,
+            offset: Offset(0, 4),
+          ),
+        ],
+      ),
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            Image.asset(
+              'assets/images/logos/logo_kemenbud.png',
+              height: 25,
+              cacheHeight: 96,
+              fit: BoxFit.contain,
+            ),
+            const _LogoDivider(),
+            Image.asset(
+              'assets/images/logos/logo_dana_indonesiana.png',
+              height: 24,
+              cacheHeight: 96,
+              fit: BoxFit.contain,
+            ),
+            const _LogoDivider(),
+            Image.asset(
+              'assets/images/logos/logo_lpdp.png',
+              height: 22,
+              cacheHeight: 96,
+              fit: BoxFit.contain,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _LogoDivider extends StatelessWidget {
+  const _LogoDivider();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 1.2,
+      height: 20,
+      margin: const EdgeInsets.symmetric(horizontal: 10),
+      color: const Color(0xFF6B777D),
     );
   }
 }
